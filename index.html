@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BROOKLYN &amp; LOGAN: HYPER CLASH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="arcade-shell">
+    <!-- Top Utility Bar -->
+    <header id="top-bar">
+      <div class="brand-badge">BROOKLYNLOGAN.COM // ARCADE EDITION</div>
+      <div class="top-controls">
+        <button id="btn-sound" class="util-btn" title="Toggle Sound FX">SFX: ON</button>
+        <button id="btn-music" class="util-btn" title="Toggle Arcade Music">MUSIC: ON</button>
+        <button id="btn-music-mgr" class="util-btn" title="Upload Custom Stage Music">STAGE MUSIC</button>
+        <button id="btn-controls" class="util-btn" title="View & Customize Controls">CONTROLS</button>
+        <button id="btn-fullscreen" class="util-btn" title="Toggle Fullscreen">FULLSCREEN</button>
+      </div>
+    </header>
+
+    <!-- Main Game Viewport -->
+    <main id="stage-frame">
+      <canvas id="game-canvas" width="1280" height="720"></canvas>
+
+      <!-- TITLE SCREEN OVERLAY -->
+      <section id="screen-title" class="overlay active">
+        <div class="title-burst">
+          <div class="title-eyebrow">NEO-ARCADE FAMILY BRAWLER</div>
+          <h1 class="game-logo">
+            <span class="logo-top">BROOKLYN &amp; LOGAN</span>
+            <span class="logo-bottom">HYPER CLASH!</span>
+          </h1>
+          <p class="title-tagline">FAIRIES &amp; UNICORNS &bull; ROBOTS &amp; DINOSAURS &bull; PSYCHEDELIC CYBORG WAVES</p>
+
+          <div class="mode-buttons">
+            <button id="btn-mode-2p" class="arcade-btn primary">
+              <span class="btn-main">2P VERSUS</span>
+              <span class="btn-sub">TWO PLAYERS ON ONE KEYBOARD</span>
+            </button>
+            <button id="btn-mode-1p" class="arcade-btn secondary">
+              <span class="btn-main">1P ARCADE</span>
+              <span class="btn-sub">BATTLE THE CPU</span>
+            </button>
+          </div>
+
+          <div class="quick-keys-strip">
+            <div class="qk-box p1">
+              <span class="qk-tag">PLAYER 1</span>
+              <span>Move: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
+              <span>Punch / Kick: <kbd>C</kbd> / <kbd>V</kbd></span>
+              <span>Hyper: <b><kbd>C</kbd> + <kbd>V</kbd> TOGETHER!</b></span>
+            </div>
+            <div class="qk-box p2">
+              <span class="qk-tag">PLAYER 2</span>
+              <span>Move: <kbd>I</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd></span>
+              <span>Punch / Kick: <kbd>.</kbd> / <kbd>/</kbd></span>
+              <span>Hyper: <b><kbd>.</kbd> + <kbd>/</kbd> TOGETHER!</b></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHARACTER & STAGE SELECT OVERLAY -->
+      <section id="screen-select" class="overlay">
+        <div class="select-header">
+          <button id="btn-back-title" class="back-btn">&larr; TITLE</button>
+          <h2 id="select-heading">CHOOSE YOUR FIGHTERS!</h2>
+          <div class="mode-pill" id="select-mode-pill">2P VERSUS</div>
+        </div>
+
+        <div class="select-grid">
+          <!-- Player 1 Panel -->
+          <div class="fighter-preview p1-panel">
+            <div class="player-banner p1-banner">PLAYER 1</div>
+            <canvas id="preview-p1" width="260" height="240"></canvas>
+            <h3 id="p1-name">BROOKLYN</h3>
+            <div id="p1-title" class="fighter-subtitle">Fairy &amp; Unicorn Mage</div>
+            <div id="p1-moves" class="moves-mini"></div>
+            <div class="ready-badge" id="p1-ready-badge">PICK A FIGHTER</div>
+          </div>
+
+          <!-- Center Roster & Stage Selector -->
+          <div class="roster-center">
+            <div class="roster-cards" id="roster-cards"></div>
+
+            <div class="stage-picker">
+              <div class="stage-picker-label">BATTLE ARENA</div>
+              <div class="stage-buttons" id="stage-buttons"></div>
+            </div>
+
+            <button id="btn-start-fight" class="arcade-btn fight-btn">FIGHT!</button>
+          </div>
+
+          <!-- Player 2 / CPU Panel -->
+          <div class="fighter-preview p2-panel">
+            <div class="player-banner p2-banner" id="p2-banner-label">PLAYER 2</div>
+            <canvas id="preview-p2" width="260" height="240"></canvas>
+            <h3 id="p2-name">LOGAN</h3>
+            <div id="p2-title" class="fighter-subtitle">Mecha &amp; Dino Commander</div>
+            <div id="p2-moves" class="moves-mini"></div>
+            <div class="ready-badge" id="p2-ready-badge">PICK A FIGHTER</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAUSE / VICTORY OVERLAY -->
+      <section id="screen-victory" class="overlay">
+        <div class="victory-card">
+          <div class="victory-eyebrow">MATCH COMPLETE</div>
+          <h2 id="victory-winner-text">BROOKLYN WINS!</h2>
+          <p id="victory-quote">"Unicorn magic always shines brightest!"</p>
+          <div class="victory-actions">
+            <button id="btn-rematch" class="arcade-btn primary">REMATCH!</button>
+            <button id="btn-char-select" class="arcade-btn secondary">CHARACTER SELECT</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTROLS & MOVE LIST MODAL -->
+      <section id="modal-controls" class="overlay modal-backdrop">
+        <div class="controls-card">
+          <div class="controls-header">
+            <h2>ARCADE CONTROLS &amp; SPECIAL MOVES</h2>
+            <button id="btn-close-controls" class="close-btn">&times;</button>
+          </div>
+
+          <div class="controls-note">
+            <strong>Controls:</strong> Player 1 uses <b>W A S D</b> to move and <b>C (Punch)</b> / <b>V (Kick)</b>. Player 2 uses <b>I J K L</b> to move and <b>. (Punch)</b> / <b>/ (Kick)</b>. Hit both attack keys together at MAX Energy for your Spectacular Hyper Combo! Click any key below to customize it.
+          </div>
+
+          <div class="controls-columns">
+            <div class="ctrl-col p1">
+              <h3>PLAYER 1</h3>
+              <div id="remap-p1" class="remap-list"></div>
+            </div>
+            <div class="ctrl-col p2">
+              <h3>PLAYER 2</h3>
+              <div id="remap-p2" class="remap-list"></div>
+            </div>
+          </div>
+
+          <div class="special-guide">
+            <h3>HOW TO UNLEASH POWERS</h3>
+            <ul>
+              <li><b>Punch / Kick:</b> Tap Punch or Kick for fast 3-hit arcade combos!</li>
+              <li><b>Block:</b> Hold <b>Away</b> from your opponent to guard attacks.</li>
+              <li><b>Special Move 1 (Projectile / Summon):</b> Hold <b>Forward + Punch</b> (uses 25% Energy).</li>
+              <li><b>Special Move 2 (Power Strike / Shield):</b> Hold <b>Down + Kick</b> or <b>Forward + Kick</b> (uses 25% Energy).</li>
+              <li><b>SPECTACULAR HYPER COMBO:</b> When your bottom Energy Bar hits <b>100% MAX</b>, press <b>PUNCH + KICK TOGETHER!</b></li>
+            </ul>
+          </div>
+
+          <div class="controls-footer">
+            <button id="btn-reset-controls" class="util-btn">RESET DEFAULTS</button>
+            <button id="btn-done-controls" class="arcade-btn primary small">GOT IT!</button>
+          </div>
+        </div>
+      </section>
+      <!-- STAGE MUSIC UPLOADER & AUDIO MIXER MODAL -->
+      <section id="modal-music" class="overlay modal-backdrop">
+        <div class="controls-card">
+          <div class="controls-header">
+            <h2>STAGE MUSIC &amp; SOUND MIXER</h2>
+            <button id="btn-close-music" class="close-btn">&times;</button>
+          </div>
+
+          <div class="controls-note">
+            <strong>Upload your own background music!</strong> Pick any <b>MP3, WAV, or OGG</b> file below to test it immediately (saved in your browser). To publish your tracks permanently on <b>brooklynlogan.com</b>, drop them into the <code>assets/music/</code> folder using the filenames shown below!
+          </div>
+
+          <div class="audio-sliders">
+            <label class="slider-row">
+              <span>MUSIC VOLUME</span>
+              <input id="slider-music-vol" type="range" min="0" max="100" value="60" />
+            </label>
+            <label class="slider-row">
+              <span>SFX VOLUME</span>
+              <input id="slider-sfx-vol" type="range" min="0" max="100" value="85" />
+            </label>
+            <label class="slider-row">
+              <span>ARCADE ANNOUNCER VOICE</span>
+              <button id="btn-announcer" class="util-btn">ANNOUNCER: ON</button>
+            </label>
+          </div>
+
+          <div id="music-slot-list" class="music-slot-list"></div>
+
+          <div class="controls-footer">
+            <span></span>
+            <button id="btn-done-music" class="arcade-btn primary small">DONE</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
