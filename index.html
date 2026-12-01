@@ -18,6 +18,7 @@
         <button id="btn-sound" class="util-btn" title="Toggle Sound FX">SFX: ON</button>
         <button id="btn-music" class="util-btn" title="Toggle Arcade Music">MUSIC: ON</button>
         <button id="btn-music-mgr" class="util-btn" title="Upload Custom Stage Music">STAGE MUSIC</button>
+        <button id="btn-touch-pad" class="util-btn" title="Toggle On-Screen Mobile Controls">TOUCH PAD</button>
         <button id="btn-controls" class="util-btn" title="View & Customize Controls">CONTROLS</button>
         <button id="btn-fullscreen" class="util-btn" title="Toggle Fullscreen">FULLSCREEN</button>
       </div>
@@ -196,6 +197,30 @@
           </div>
         </div>
       </section>
+
+      <!-- ON-SCREEN MOBILE / TOUCH ARCADE CONTROLS (1-Player Friendly) -->
+      <div id="touch-controls" aria-label="Touch Arcade Controls">
+        <div class="touch-dpad">
+          <button class="t-btn t-up" data-touch="up">&#9650;</button>
+          <div class="t-dpad-mid">
+            <button class="t-btn t-left" data-touch="left">&#9664;</button>
+            <button class="t-btn t-right" data-touch="right">&#9654;</button>
+          </div>
+          <button class="t-btn t-down" data-touch="down">&#9660;</button>
+        </div>
+
+        <div class="touch-actions">
+          <button class="t-btn t-hyper" id="btn-touch-hyper" data-touch="hyper">&#9733; HYPER!</button>
+          <div class="t-act-row">
+            <button class="t-btn t-sp1" data-touch="sp1">POWER 1</button>
+            <button class="t-btn t-sp2" data-touch="sp2">POWER 2</button>
+          </div>
+          <div class="t-act-row">
+            <button class="t-btn t-punch" data-touch="punch">PUNCH</button>
+            <button class="t-btn t-kick" data-touch="kick">KICK</button>
+          </div>
+        </div>
+      </div>
     </main>
   </div>
 

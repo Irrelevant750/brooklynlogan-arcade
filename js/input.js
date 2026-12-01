@@ -9,6 +9,7 @@ export class InputManager {
   constructor() {
     this.bindings = this.loadBindings();
     this.down = new Set();
+    this.touchHeld = { left: false, right: false, up: false, down: false };
     this.listenersPaused = false;
 
     // Per-player transient action queues & timestamps for chord detection
@@ -28,9 +29,30 @@ export class InputManager {
       kickPressedAt: 0,
       pendingPunch: false,
       pendingKick: false,
+      pendingSp1: false,
+      pendingSp2: false,
       hyperTriggered: false,
       jumpBuffered: false,
     };
+  }
+
+  // Called by the on-screen mobile touch arcade pad (controls Player 1)
+  setTouchHold(dir, active) {
+    if (dir in this.touchHeld) {
+      this.touchHeld[dir] = active;
+      if (dir === 'up' && active) {
+        this.state.p1.jumpBuffered = true;
+      }
+    }
+  }
+
+  triggerTouchAction(action) {
+    const st = this.state.p1;
+    if (action === 'punch') st.pendingPunch = true;
+    else if (action === 'kick') st.pendingKick = true;
+    else if (action === 'sp1') st.pendingSp1 = true;
+    else if (action === 'sp2') st.pendingSp2 = true;
+    else if (action === 'hyper') st.hyperTriggered = true;
   }
 
   loadBindings() {
@@ -132,24 +154,29 @@ export class InputManager {
   poll(playerKey) {
     const b = this.bindings[playerKey];
     const st = this.state[playerKey];
+    const isP1 = playerKey === 'p1';
 
-    const left = this.down.has(b.left);
-    const right = this.down.has(b.right);
-    const up = this.down.has(b.up);
-    const down = this.down.has(b.down);
+    const left = this.down.has(b.left) || (isP1 && this.touchHeld.left);
+    const right = this.down.has(b.right) || (isP1 && this.touchHeld.right);
+    const up = this.down.has(b.up) || (isP1 && this.touchHeld.up);
+    const down = this.down.has(b.down) || (isP1 && this.touchHeld.down);
 
     const punch = st.pendingPunch;
     const kick = st.pendingKick;
+    const sp1 = st.pendingSp1;
+    const sp2 = st.pendingSp2;
     const hyper = st.hyperTriggered;
     const jump = st.jumpBuffered;
 
     // Clear one-shot triggers
     st.pendingPunch = false;
     st.pendingKick = false;
+    st.pendingSp1 = false;
+    st.pendingSp2 = false;
     st.hyperTriggered = false;
     st.jumpBuffered = false;
 
-    return { left, right, up, down, punch, kick, hyper, jump };
+    return { left, right, up, down, punch, kick, sp1, sp2, hyper, jump };
   }
 
   clearBuffers() {

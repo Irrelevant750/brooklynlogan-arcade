@@ -22,6 +22,51 @@ const screenSelect = document.getElementById('screen-select');
 const screenVictory = document.getElementById('screen-victory');
 const modalControls = document.getElementById('modal-controls');
 const modalMusic = document.getElementById('modal-music');
+const touchControlsEl = document.getElementById('touch-controls');
+const btnTouchPad = document.getElementById('btn-touch-pad');
+
+const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+let touchPadEnabled = isTouchDevice;
+
+function syncTouchPadVisibility() {
+  const show = touchPadEnabled && appMode === 'fight';
+  touchControlsEl.classList.toggle('visible', show);
+  if (btnTouchPad) {
+    btnTouchPad.textContent = touchPadEnabled ? 'PAD: ON' : 'TOUCH PAD';
+  }
+}
+
+if (btnTouchPad) {
+  btnTouchPad.addEventListener('click', () => {
+    audio.uiClick();
+    touchPadEnabled = !touchPadEnabled;
+    syncTouchPadVisibility();
+  });
+}
+
+// Multi-touch pointer bindings for mobile arcade buttons
+document.querySelectorAll('#touch-controls [data-touch]').forEach((btn) => {
+  const act = btn.dataset.touch;
+  const isDir = act === 'left' || act === 'right' || act === 'up' || act === 'down';
+
+  const onDown = (e) => {
+    e.preventDefault();
+    audio.ensureContext();
+    btn.classList.add('pressed');
+    if (isDir) input.setTouchHold(act, true);
+    else input.triggerTouchAction(act);
+  };
+  const onUp = (e) => {
+    e.preventDefault();
+    btn.classList.remove('pressed');
+    if (isDir) input.setTouchHold(act, false);
+  };
+
+  btn.addEventListener('pointerdown', onDown);
+  btn.addEventListener('pointerup', onUp);
+  btn.addEventListener('pointercancel', onUp);
+  btn.addEventListener('pointerleave', onUp);
+});
 
 const input = new InputManager();
 let vsCpu = false;
@@ -45,6 +90,7 @@ function showScreen(name) {
   screenTitle.classList.toggle('active', name === 'title');
   screenSelect.classList.toggle('active', name === 'select');
   screenVictory.classList.toggle('active', name === 'victory');
+  syncTouchPadVisibility();
 }
 
 // Top utility bar buttons

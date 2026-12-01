@@ -254,14 +254,14 @@ export class FightingEngine {
       return;
     }
 
-    // 2. SPECIAL MOVE 1: Forward + Punch (uses 25 energy)
-    if (inp.punch && holdingForward && f.energy >= 25) {
+    // 2. SPECIAL MOVE 1: Forward + Punch OR Touch Power 1 (uses 25 energy)
+    if ((inp.sp1 || (inp.punch && holdingForward)) && f.energy >= 25) {
       this._triggerSpecial1(f);
       return;
     }
 
-    // 3. SPECIAL MOVE 2: (Forward or Down) + Kick (uses 25 energy)
-    if (inp.kick && (holdingForward || inp.down) && f.energy >= 25) {
+    // 3. SPECIAL MOVE 2: (Forward or Down) + Kick OR Touch Power 2 (uses 25 energy)
+    if ((inp.sp2 || (inp.kick && (holdingForward || inp.down))) && f.energy >= 25) {
       this._triggerSpecial2(f);
       return;
     }
